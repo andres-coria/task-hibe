@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StatusEnum } from "./enums";
+import { StatusEnum } from "./enumsShchema";
 
 export const getPaymentQuerySchema = z.object({
   status: StatusEnum
@@ -16,4 +16,4 @@ export const getPaymentQuerySchema = z.object({
     .optional(),
 });
 
-export type PaymentQuery = z.infer<typeof getPaymentQuerySchema>;
+export type PaymentQueryType = z.infer<typeof getPaymentQuerySchema>;

@@ -6,4 +6,4 @@ export const webhookSchema = z.object({
   reason: z.string().optional(),
 });
 
-export type WebhookInput = z.infer<typeof webhookSchema>;
+export type WebhookInputType = z.infer<typeof webhookSchema>;

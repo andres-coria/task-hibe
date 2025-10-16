@@ -23,6 +23,7 @@
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
     "pino": "^10.0.0",
+    "pino-pretty": "^13.1.2",
     "prisma": "^6.17.1",
     "sqlite3": "^5.1.7",
     "swagger-jsdoc": "^3.7.0",

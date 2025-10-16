@@ -1,11 +1,7 @@
 import { z } from "zod";
-import { CurrencyEnum } from "./enums";
+import { CurrencyEnum } from "./enumsShchema";
 
-export const idempotencyHeaderSchema = z.object({
-  "idempotency-key": z.uuid(),
-});
-
-export const paymentCreateSchema = z.object({
+export const paymentCreateBodySchema = z.object({
   description: z.string().min(1).max(200),
   due_date: z
     .string()
@@ -18,4 +14,4 @@ export const paymentCreateSchema = z.object({
   }),
 });
 
-export type PaymentCreateInput = z.infer<typeof paymentCreateSchema>;
+export type PaymentCreateInputType = z.infer<typeof paymentCreateBodySchema>;

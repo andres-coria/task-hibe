@@ -1,6 +1,8 @@
 import express, { Application } from 'express';
 import cors from 'cors';
-import router from '../routes';
+import router from '../components/payment/paymentRouter';
+import { errorHandler } from '../middlewares/errorHandler';
+import logger from '../utils/logger';
 
 class Server {
 
@@ -22,6 +24,7 @@ class Server {
        
         this.app.use( cors() );
         this.app.use( express.json() );
+        this.app.use( errorHandler );
     }
 
     routes() {
@@ -30,7 +33,7 @@ class Server {
 
     listen() {
         this.app.listen( this.port, () => {
-            console.log('Server running on port ' + this.port );
+            logger.info('Server running on port ' + this.port );
         });
     }
 }

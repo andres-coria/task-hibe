@@ -1,10 +1,12 @@
-import {PrismaClient} from "../generated/prisma/client";
-import { PaymentQuery } from "../schemas/getPaymentsQuery";
-import { WebhookInput } from "../schemas/webhook";
+import {PrismaClient} from "../../generated/prisma/client";
+import { PaymentQueryType } from "./schemas/getPaymentsSchema";
+import { IdempotencyHeaderType } from "./schemas/idempotencyHeaderSchema";
+import { PaymentCreateInputType } from "./schemas/paymentCreateBodySchema";
+import { WebhookInputType } from "./schemas/webhookSchema";
 
 const prisma = new PrismaClient();
 
-export async function getPayments(params:PaymentQuery) {
+export async function getPayments(params:PaymentQueryType) {
    
     const { status, limit, cursor } = params;
 
@@ -28,8 +30,16 @@ export async function getPayments(params:PaymentQuery) {
     return { payments, nextCursor };
 }
 
+export async function storePayment(headerParam: IdempotencyHeaderType, bodyParam: PaymentCreateInputType) {
+    
+    console.log("hea",headerParam);
+    console.log(bodyParam);
+return
+
+}
 export async function getPaymentByUuid(uuid: string) {
 
+    //UUID is NOT unique if was batch processed?
     const payment = await prisma.payment.findFirst ({
         where: { idempotencyKey: uuid },
         include: { payer: true, history: true },
@@ -38,7 +48,7 @@ export async function getPaymentByUuid(uuid: string) {
     return payment;
 }
 
-export async function webhook(params:WebhookInput) {
+export async function webhook(params:WebhookInputType) {
 
    
     

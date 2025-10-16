@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["./src/**/*.ts", "src/types/**/*.d.ts", ".eslintrc.cjs"]
+  "include": ["./src/**/*.ts", "src/components/payment/types/**/*.d.ts", ".eslintrc.cjs"]
 }
