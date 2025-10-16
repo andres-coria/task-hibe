@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Status{
+  pending
+  paid
+  reversed
+}
+enum Currency {
+  usd
+  ars
+}
+model Payment {
+  id  Int @id @default(autoincrement())
+  description String
+  due_date   DateTime
+  amount_cents Int
+  currency   Currency @default(ars)
+  payerId Int
+  payer  Payer @relation(fields: [payerId], references: [id])
+  status  Status @default(pending)
+  history History[]
+  idempotencyKey String
+}
+model Payer {
+  id  Int @id @default(autoincrement())
+  name String
+  email String @unique
+  payment Payment[]
+}
+model History {
+  id  Int @id @default(autoincrement())
+  paymentId Int
+  payment  Payment @relation(fields: [paymentId], references: [id])
+  changeFrom  Status
+  changeTo  Status
+  reason  String?
+  updatedAt DateTime @default(now())
+}
